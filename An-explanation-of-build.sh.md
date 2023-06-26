@@ -1,5 +1,3 @@
-# An explanation of build.sh
-
 This shell script generates a dist folder with bundled and minified javascript and css.
 
 I have documented every line of code in build.sh and should be hopefully understandable if your familiar with linux command line.
