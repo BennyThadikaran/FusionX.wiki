@@ -1,10 +1,10 @@
-[Home](Home)
+### [Home](Home)
 
-[Usage](Usage)
+### [Usage](Usage)
 
-[Security Features](Security-Features)
+### [Security Features](Security-Features)
 
-[An explanation of build.sh](An-explanation-of-build.sh)
+### [An explanation of build.sh](An-explanation-of-build.sh)
 
-[ToDo](ToDo)
+### [ToDo](ToDo)
 
