@@ -51,9 +51,3 @@ npm run start
 `npm run build` is only meant for automated deployment to actual servers.
 
 It adds an extra step `git submodule update --init` to pull and update the submodules prior to executing `build.sh`
-
-[An explanation of build.sh](docs/BUILD.md)
-
-[Security Features in FusionX](docs/SECURITY.md)
-
-[Missing Features in FusionX and TODO list](docs/TODO.md)
