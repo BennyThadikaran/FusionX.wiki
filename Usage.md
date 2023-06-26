@@ -1,3 +1,5 @@
+## Clone repo and install dependencies
+
 Clone the repo along with its submodules
 
 ```bash
@@ -10,6 +12,8 @@ Install the dependencies
 cd FusionX;
 npm install
 ```
+
+## .env
 
 Create a `.env` file in the `src` folder and add the `SESSION_SECRET`, `STORE_SECRET`, `MONGO_CONN_STRING`, `DOMAIN_NAME`
 ```
@@ -26,13 +30,16 @@ require("crypto").randomBytes(64).toString("hex");
 
 `DOMAIN_NAME` is used to set CORS headers and can be left as above.
 
-**To start a development server with nodemon**
+## Run Dev server
+
+To start a development server with nodemon
 
 ```bash
 npm run dev
 ```
 
-**To start a production server with bundled and minified javascript and css**
+## Run production server
+To start a production server with bundled and minified javascript and css
 
 ```bash
 # Make build.sh executable
