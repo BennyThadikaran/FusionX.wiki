@@ -1,5 +1,3 @@
-## Usage
-
 Clone the repo along with its submodules
 
 ```bash
