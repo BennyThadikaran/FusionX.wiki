@@ -2,7 +2,7 @@ The folder `py_scripts` contain scripts for seeding the Mongodb database.
 
 You must have atleast `python3` (preferably latest) installed to run these scripts.
 
-Make sure to **update your src/.env file** with the MONGO_CONN_STRING.
+Make sure to update your `src/.env` file with the MONGO_CONN_STRING.
 
 **`addPincode.py`** - Adds ~19100 pincodes to the `pincodes` collection of your database.
 
