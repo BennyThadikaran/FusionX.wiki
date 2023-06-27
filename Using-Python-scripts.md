@@ -177,10 +177,28 @@ The first image is the main image and will be displayed in product listing and p
 
 > FusionX is currently using https://placehold.co/ as the `imgUrl` which has its own image transformation syntax for defining image size etc. 
 >
-> If using a service like Cloudinary make sure to update the < transformations > part of the url.
+> If using a service like Cloudinary make sure to update the < transformations > part of the url in the `src/public/js` files
 >
 > This is defined in `src/public/js/app.js` in the `loadShopItems` function and `src/public/js/itemPage.js` in `updateImages` function
 
+Once your `mobiles.tsv` file is updated with products we need to add this to the database.
 
+Edit the `addProducts.py` or write your own script as below:
 
+```python
+from pathlib import Path
+from Model import Model
+from Templates import Mobiles
 
+DIR = Path(__file__).parent
+
+if __name__ == '__main__':
+    env_path = DIR.parent / '..' / 'src' / '.env'
+
+    db = Model(env_path)
+
+    with Mobiles(DIR / 'tsv' / 'mobiles.tsv', db) as tmp:
+        tmp.run()
+```
+
+The file will be validated for errors and if all is fine the products will be added to the Database.
