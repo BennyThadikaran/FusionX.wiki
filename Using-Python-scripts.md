@@ -4,10 +4,6 @@ You must have atleast `python3` (preferably latest) installed to run these scrip
 
 Make sure to update your `src/.env` file with the MONGO_CONN_STRING.
 
-**`addPincode.py`** - Adds ~19100 pincodes to the `pincodes` collection of your database.
-
-**`addProducts.py`** - Adds product listings to the database using the tsv (Tab Delimited Values) template files in `tsv` folder.
-
 Run the below code in your project folder. It creates a [python virtual environment](https://docs.python.org/3/tutorial/venv.html) and installs [pymongo](https://pypi.org/project/pymongo/)
 
 ```bash
@@ -21,6 +17,17 @@ Once installed, you can run the scripts `python3 addPincode.py`.
 
 Make sure you always activate the virtual environment before running the scripts with `source bin/activate`
 
+### Available scripts in `py_scripts/src`
+
+
+**`addPincode.py`** - Adds ~19100 pincodes to the `pincodes` collection of your database.
+
+**`addProducts.py`** - Adds product listings to the database using the tsv (Tab Separated Values) template files in `tsv` folder.
+
+**`Model.py`** - It defines a helper class for connecting to the MongoDb database. It also parses the `src/.env` file for `MONGO_CONN_STRING`
+
+**`Templates.py`** - Its defines the `BaseTemplate` class and three product category classes which inherit the BaseTemplate class.
+
 ### The Template classes
 Template classes are defined in `py_scripts/src/Templates.py`
 
@@ -30,21 +37,21 @@ It runs validations on the file, before connecting to the database and performin
 
 ```python
 class BaseTemplate(builtins.object)
- |  BaseTemplate(file, db)
+ |  BaseTemplate(file: pathlib.Path, db: Model.Model)
  |  
  |  A base class for all product templates
  |  
  |  Child classes must implement:
- |  type_columns [Required Attribute, Tuple(str, ...)]:
+ |  type_columns: Tuple(str, ...) - Required Attribute
  |      columns names for product variant options like size, color etc
  |  
- |  added_specs [Optional Attribute, Tuple(str, ...)]:
+ |  added_specs: Tuple(str, ...) - Optional Attribute
  |      Any additional column names to add to spec_columns
  |  
- |  other_added_specs [Optional Attribute, Tuple(str, ...)]:
+ |  added_other_specs: Tuple(str, ...) - Optional Attribute
  |      Any additional column names to add to other_specs_columns
  |  
- |  added_validations [Optional method]:
+ |  added_validations: callable - Optional method
  |      Any additional validations to be run on the file
  |  
  |  Methods defined here:
@@ -53,14 +60,29 @@ class BaseTemplate(builtins.object)
  |  
  |  __exit__(self, exc_type, exc_value, exc_trace)
  |  
- |  __init__(self, file, db)
+ |  __init__(self, file: pathlib.Path, db: Model.Model)
  |      Initialize self.  See help(type(self)) for accurate signature.
+ |  
+ |  generate_file(self)
+ |      Generates a template file with the filename supplied in the contructor
  |  
  |  run(self)
  |      Run validations on the file and if error free,
  |      add products to the database
+ |  
+ |  ----------------------------------------------------------------------
+ |  Data descriptors defined here:
+ |  
+ |  __dict__
+ |      dictionary for instance variables (if defined)
+ |  
+ |  __weakref__
+ |      list of weak references to the object (if defined)
+ |  
  |  ----------------------------------------------------------------------
  |  Data and other attributes defined here:
+ |  
+ |  added_other_specs = None
  |  
  |  added_specs = None
  |  
@@ -70,17 +92,13 @@ class BaseTemplate(builtins.object)
  |  
  |  child_columns = ('price', 'mrp', 'qty', 'image1', 'image2', 'image3', ...
  |  
- |  other_added_specs = None
- |  
  |  other_spec_columns = ('weight', 'dimensions')
  |  
  |  parent_columns = ('listing_type', 'brand', 'title', 'category_code', '...
  |  
- |  spec_columns = ('brand', 'origin', 'material', 'basecolor')
+ |  spec_columns = ('origin', 'material', 'basecolor')
  |  
  |  type_columns = None
-
-
 ```
 
 BaseTemplate is not used directly. It must be inherited by a category specific class.
@@ -93,14 +111,76 @@ class FoamRoller(BaseTemplate):
 ```
 Child class must define the mandatory `type_columns` attribute set to a `tuple`. Whatever columns you define here must be added to the template file.
 
-### Using the template files
+### Generating a template file
+Lets add a new category of `Mobiles` and add some mobile listings. We need to first define a template class in `Templates.py`
 
-The product template must have the following mandatory columns:
+Browsing through Amazon i came up these attributes for my class.
+```python
+class Mobiles(BaseTemplate):
+    type_columns = ("size", "color")
+    added_specs = ("operating system", "screen size", "inbuilt storage")
+    added_other_specs = ("cellular technology", "network service provider")
+```
+`type_columns` are the product options for the Mobiles.
 
-For the Parent listing: `listing_type`, `brand`, `title`, `category_code`, `href`, `image`, `gst`
+`added_specs` are used to filter our products on the shop listing page. For example, filter Mobiles by `operating system` - Windows, Android or IOS.
 
-For the Child Listing: `price`, `mrp`, `qty`, `image1`, `image2`, `image3`, `image4`, `image5`, `description`, `origin`, `material`, `basecolor`, `weight`, `dimensions`
+`added_other_specs` contain everything else that is not filtered but provided users with additional information about the product.
 
-Category specific, product option column can be added for each product class. For example, `clothes.tsv` has a `color` and `size` column.
+Now that we defined our Mobile class let write a quick script to generate the template file.
+
+Create a new file `generateTemplate.py` and import the Mobiles class from Templates.py
+```python
+from pathlib import Path
+from Model import Model
+from Templates import Mobiles
+
+# current folder
+DIR = Path(__file__).parent
+
+# path to .env file
+env_path = DIR.parent.parent / 'src' / '.env'
+
+db = Model(env_path)
+
+with Mobiles(DIR / 'tsv' / 'mobiles.tsv', db) as tmp:
+    tmp.generate_file()
+```
+Make sure to activate python virtual environment before running the script. The `tsv` folder should now contain the `mobiles.tsv` file with all the defined columns.
+
+### The Template file
+
+When filling the template files there are few rules to consider:
+- No Blank lines between listings.
+- Every product listing must have only 1 parent listing and at least 1 child listing.
+- `listing_type` must be `MAIN` for parent row and `SUB` for child row.
+
+Most of the columns should be self explanatory.
+
+Following the rules in [Product Database Design](Product-Database-Design#fusionx-product-category-and-filter-system) we can come up with a category code like:
+
+Electronics (EL) > Mobile & Accessories (MA) > Mobiles (MO) and our result code is `ELMAMO`
+
+GST can be filled on the parent row (applies to all child listings) or on the child listings individually.
+
+### Template images
+
+For the image columns, lets assume your images are hosted on [Cloudinary](https://cloudinary.com), you have a image url like
+
+`https://res.cloudinary.com/<cloud_name>/image/upload/<transformations>/<version>/<public_id>.<extension>`
+
+We can take the first portion of the url, the part that will never change `https://res.cloudinary.com/<cloud_name>/image/upload/`
+
+We add it to the `src/appConfig.js` under `imgUrl` key. The rest of the url can be added to the image columns in the template file.
+
+The first image is the main image and will be displayed in product listing and product pages.
+
+> FusionX is currently using https://placehold.co/ as the `imgUrl` which has its own image transformation syntax for defining image size etc. 
+>
+> If using a service like Cloudinary make sure to update the < transformations > part of the url.
+>
+> This is defined in `src/public/js/app.js` in the `loadShopItems` function and `src/public/js/itemPage.js` in `updateImages` function
+
+
 
 
