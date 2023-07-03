@@ -53,3 +53,14 @@ There are 4 git submodules which link to my other projects on github.
 - cache.js: https://github.com/BennyThadikaran/cache.js
 - node.js: https://github.com/BennyThadikaran/node.js
 - validate.js: https://github.com/BennyThadikaran/validate.js
+
+This app does not implement an actual payment gateway rather it mimics the [Razorpay api](https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/build-integration/) through the `src/public/js/fakepay-client.js` and `src/services/fakepay-server.js`. This does not make external calls to Razorpay, it only simulates the responses.
+
+### Model.js
+This script is heavily inspired by [van11y-accessible-modal-window-aria](https://github.com/nico3333fr/van11y-accessible-modal-window-aria) and implements some important features. I have reused my own code to keep the script small.
+
+It implements the following features:
+- All contents of the page is wrapped in a `div` with class of `js-modal-page` and the model is inserted at the end of the `body`.
+- `tab` key cycles through the focusable elements in the modal. Focus never leaves the modal.
+- `esc` key to quit the modal. Clicking the close button or clicking outside the modal has same effect.
+- `space` or `enter` key to trigger a click action on the element in focus.
