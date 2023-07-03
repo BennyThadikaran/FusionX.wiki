@@ -70,3 +70,19 @@ It implements the following features:
 - `tab` key cycles through the focusable elements in the modal. Focus never leaves the modal.
 - `esc` key to quit the modal. Clicking the close button or clicking outside the modal has same effect.
 - `space` or `enter` key to trigger a click action on the element in focus.
+
+### Middleware
+```bash
+middleware/
+├── breadcrumb.js
+├── csrf.js
+├── preset.js
+└── securityHeaders.js
+```
+- `breadcrumb.js` adds a variable `bc` to `res.locals` which is an array of breadcrumb objects made available to view templates.
+- `csrf.js` provides csrf validation and implements double submit cookie pattern. Its overcomes some of the issues with now depreciated [csurf](https://www.npmjs.com/package/csurf) library. See [Security Features](https://github.com/BennyThadikaran/FusionX/wiki/Security-Features#csrf-protection) for details.
+- `preset.js`
+  - Updates cartCount which is used on the frontend to display count of cart items in main navigation.
+  - Updates login status of user and user role for admin users.
+  - When a user, enters checkout, items are reserved from stock. If user exits checkout, the items are removed from reserve and added back to stock. This middleware checks and removes items from reserve.
+- `securityHeaders.js` adds security related HTTP headers explained in [Security Features](https://github.com/BennyThadikaran/FusionX/wiki/Security-Features#csp-and-security-headers)
