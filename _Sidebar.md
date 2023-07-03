@@ -2,6 +2,8 @@
 
 ### [Usage](Usage)
 
+### [Project Structure](Project-Structure)
+
 ### [Product Database Design](Product-Database-Design)
 
 ### [Security Features](Security-Features)
