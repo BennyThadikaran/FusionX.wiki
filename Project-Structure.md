@@ -1,0 +1,55 @@
+The `src` folder contains the main project files.
+
+```bash
+./
+├── controllers/
+├── logs/
+├── middleware/
+├── model/
+├── public/
+├── routes/
+├── services/
+├── views/
+├── appConfig.js
+└── server.js
+```
+`server.js` is the main entry point of the app.
+
+`appConfig.js` contains all the project config.
+
+`public` folder holds all the static resources i.e css, images and js
+
+### Javascript files
+```bash
+public/js/
+├── ajax/
+├── cache.js/
+├── node.js/
+├── validate.js/
+├── admin.js
+├── app.js
+├── comment.js
+├── fakepay-client.js
+├── itemPage.js
+├── modal.js
+├── purify.min.js
+├── swipe.min.js
+├── Utils.js
+├── variables.js
+└── zxcvbn.min.js
+```
+JS files have been written as modules with `app.js` as the main file. 
+
+I have used three third party library here:
+- [purify.min.js](https://www.npmjs.com/package/dompurify): sanitizes HTML and prevents XSS attacks. This client side library is only used in the admin section when submitting blog posts to clean html content.
+- I also use [striptags](https://www.npmjs.com/package/striptags) on the server side when submitting user comments. This removes all HTML tags. Since no HTML is required on user comments, `dompurify` is overkill and also requires a DOM like `jsdom` to be present server side. `striptags` is thus the lightweight solution with no additional dependencies.  
+- [swipe.min.js](https://github.com/lyfeyaj/swipe) is used on the product page and allows for mouse and touch (swiping) gestures on the product images.
+- [zxcvbn.min.js](https://github.com/dropbox/zxcvbn) estimates password strength and is used on the `signup` and `change password` pages. We use it to display a colored bar, indicating password strength and provide suggestions to improve password strength.
+
+All other JS files have been written by me.
+
+There are 4 git submodules which link to my other projects on github.
+- ajax: https://github.com/BennyThadikaran/ajax
+- cache.js: https://github.com/BennyThadikaran/cache.js
+- node.js: https://github.com/BennyThadikaran/node.js
+- validate.js: https://github.com/BennyThadikaran/validate.js
