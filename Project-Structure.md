@@ -19,6 +19,12 @@ The `src` folder contains the main project files.
 
 `public` folder holds all the static resources i.e css, images and js
 
+`model` folders contains the `cache.js` and `model.js`. This app does not use `Mongoose` but relies on direct calls to Mongodb to promote learning the api.
+
+- `model.js` has helper functions that wraps the logging and caching functionality and returns output. Some of the database calls are cached using [nodecache](https://www.npmjs.com/package/nodecache.js) an in-memory caching tool.
+
+- `cache.js` simply provides a wrapper around `nodecache`. Switching to other caching solutions like `Redis` can be done by editing `cache.js` leaving the rest of the code intact.
+
 ### Javascript files
 ```bash
 public/js/
