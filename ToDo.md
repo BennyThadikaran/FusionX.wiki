@@ -1,8 +1,7 @@
 ### Currently no additional features are being planned.
 
-This was a learning project and making the project feature complete is not a priority.
+My current focus will be on documentation, bug fixes and adding tests.
 
-My current focus is on documentation, bug fixes and adding tests.
 
 - `E2E testing` on major routes
 - `customer review and rating` system.
