@@ -8,7 +8,9 @@ Below diagram show the structure and flow of the product filtering system.
 
 Lets take a simple request to the shop's T-shirt section: `/shop?category=camxts`
 1. A GET request is sent to `/shop?category=camxts` and makes it way to the `controller/shopController.js`
+
 2. The `shopController`, instantiates the `ProductFilter` class. This class gathers unique values for specs and type on the product_variants collection.
+
 3. `ProductFilter.getFilter` method returns these unique values, which can then be used to generate the product filter form on the front end.
 > ```javascript
 > // Example output from ProductFilter.getFilter()``
@@ -57,6 +59,7 @@ Lets take a simple request to the shop's T-shirt section: `/shop?category=camxts
 > }
 > ```
 5. The `specsLength` and `typeLength` fields from the above, denote the length of the `type` and `specs` field on the sanitized object. If the length of either is greater than 1, we will need an aggregation query to get the product lists. Else a normal query will suffice.
+
 6. We use a helper function `compileProductQuery` from `model.js` which takes the sanitized query object and generates a query.
 > ```javascript
 > // Output of compileProductQuery for request /shop?category=camxts
