@@ -4,7 +4,9 @@
 
 ### [Project Structure](Project-Structure)
 
-### [Product Database Design](Product-Database-Design)
+### [Product Database Design: Part 1](Product-Database-Design)
+
+### [Product Database Design Part 2: Listing and Filtering](Product-Database-Design:-Listing-and-Filtering)
 
 ### [Security Features](Security-Features)
 
