@@ -1,4 +1,4 @@
-The FusionX product listing page has a Product Filter form for filtering products by price, color, brand and country of origin and various other product specific specs.
+The FusionX product listing page has a Product Filter form for filtering products by price, color, brand and country of origin and various other category specific attributes.
 
 This post explains the mechanism behind the product listing and filtering features.
 
