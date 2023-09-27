@@ -1,6 +1,6 @@
 ![Project structure diagram](https://res.cloudinary.com/doyu4uovr/image/upload/s--Fj3tixqm--/c_scale,f_auto,w_800/v1695830433/FusionX/fusionx_e-commerce_structure_ttvjzu.png)
 
-[Click here for a larger image](https://res.cloudinary.com/doyu4uovr/image/upload/s--NQP1845y--/c_scale,f_auto,w_2000/v1695830433/FusionX/fusionx_e-commerce_structure_ttvjzu.png)
+[Click here for a larger image](https://res.cloudinary.com/doyu4uovr/image/upload/s--NQP1845y--/c_scale,f_auto,w_2000/v1695830433/FusionX/fusionx_e-commerce_structure_ttvjzu.png). This diagram was generated with [Diagrams](https://github.com/mingrammer/diagrams) a python library to draw diagrams with python code.
 
 The `src` folder contains the main project files.
 
