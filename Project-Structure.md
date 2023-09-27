@@ -1,3 +1,7 @@
+![Project structure diagram](https://res.cloudinary.com/doyu4uovr/image/upload/s--Fj3tixqm--/c_scale,f_auto,w_800/v1695830433/FusionX/fusionx_e-commerce_structure_ttvjzu.png)
+
+[Click here for a larger image](https://res.cloudinary.com/doyu4uovr/image/upload/s--NQP1845y--/c_scale,f_auto,w_2000/v1695830433/FusionX/fusionx_e-commerce_structure_ttvjzu.png)
+
 The `src` folder contains the main project files.
 
 ```bash
@@ -86,29 +90,3 @@ middleware/
   - Updates login status of user and user role for admin users.
   - When a user, enters checkout, items are reserved from stock. If user exits checkout, the items are removed from reserve and added back to stock. This middleware checks and removes items from reserve.
 - `securityHeaders.js` adds security related HTTP headers explained in [Security Features](https://github.com/BennyThadikaran/FusionX/wiki/Security-Features#csp-and-security-headers)
-
-### Routes and Controllers
-These are mostly self explanatory and related functionality are grouped together.
-
-Some of the important routes like authentication, checkout and products will be explained separately.
-```bash
-routes/
-├── 404.js
-├── blogRoute.js
-├── cartRoute.js
-├── checkoutRoute.js
-├── cspRoute.js
-├── homeRoute.js
-├── profileRoute.js
-└── shopRoute.js
-controllers/
-├── authController.js
-├── blogController.js
-├── cartController.js
-├── checkoutController.js
-├── commentsController.js
-├── cspController.js
-├── homeController.js
-├── profileController.js
-└── shopController.js
-```
