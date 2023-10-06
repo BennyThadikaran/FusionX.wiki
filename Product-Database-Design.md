@@ -7,14 +7,10 @@ It follows the convention of single parent product and multiple child variants.
 ### Products collection
 ```javascript
 {
-  "_id": ObjectId("645f8a0b9368e82ef8817756"),
-  "title": "Rogue Foam Roller",
-  "product_code": "efacfrmiuy8e",
-  "href": "efacfrmiuy8e001/rogue-foam-roller",
-  "image": [
-    "e6eef7/212121?text=FusionX&font=roboto",
-    "image 1"
-  ]
+   _id: 'ObjectID',
+   href: 'String',
+   product_code: 'String',
+   title: 'String'
 }
 ```
 The product collection holds the Parent document and contains generic information about the product. 
@@ -26,68 +22,65 @@ This collection is currently not directly utilized within the app.
 ### Product_variants
 ```javascript
 {
-  "_id": ObjectId("645f8a0c9368e82ef8817758"),
-  "sku": "efacfrmiuy8e001",
-  "href": "efacfrmiuy8e001/rogue-foam-roller",
-  "title": "Rogue Foam Roller, Light",
-  "price": 610,
-  "mrp": 750,
-  "gst": 18,
-  "qty": 15,
-  "type": [
-    {
-      "k": "density",
-      "v": "Light"
-    }
-  ],
-  "specs": [
-    {
-      "k": "brand",
-      "v": "Rogue"
-    },
-    {
-      "k": "origin",
-      "v": "China"
-    },
-    {
-      "k": "material",
-      "v": "Foam"
-    },
-    {
-      "k": "basecolor",
-      "v": "White"
-    }
-  ],
-  "other_specs": {
-    "weight": "680 grams",
-    "dimensions": " 45.7 x 15.2 x 15.2 cms"
-  },
-  "images": [
-    [
-      "e6eef7/212121?text=1&font=roboto",
-      "image 1"
-    ]
-  ],
-  "z_index": 1,
-  "info_id": ObjectId("645f8a0c9368e82ef8817757")
+   _id: 'ObjectID',
+   gst: 'Int32',
+   href: 'String',
+   images: "Array['String', 'String']",
+   info_id: 'ObjectID',
+   mrp: 'Double',
+   other_specs: {
+      dimensions: 'String',
+      weight: 'String'
+   },
+   price: 'Double',
+   qty: 'Int32',
+   reserved: [
+      {
+         created_on: 'Date',
+         qty: 'Int32',
+         sessionId: 'String',
+         sku: 'String'
+      }
+   ],
+   sku: 'String',
+   specs: [
+      {
+         k: 'String',
+         v: 'String'
+      }
+   ],
+   title: 'String',
+   type: [
+      {
+         k: 'String',
+         v: 'String'
+      }
+   ],
+   z_index: 'Double'
 }
 ```
 The `product_variants` contains the information that is unique to each child variant of the product.
 
-The `type` field holds the product option details. For a T-shirt this would be Size and Color. The above document has `Density` as the option with the value of `Light`.
+The `type` field holds the product option details. For a T-shirt this would be Size and Color.
 
 The `specs` field hold the other attributes useful in querying and filtering like the `Brand`, `Country Of Origin` and `BaseColor` etc.
 
 Both the `type` and `specs` field follow the [Attribute Pattern](https://www.mongodb.com/developer/products/mongodb/attribute-pattern/) and has been indexed to speed up queries.
 
-`other_specs` field is not used in queries but displays all other additional info about the product.
+`other_specs` field displays all other additional info about the product.
 
-`info_id` field references a document in the `variant_info` collection. This collection holds product descriptions and contain a single field `info` which an HTML string. We only need this information on individual product pages.
+`info_id` field references a document in the `variant_info` collection. This collection holds product descriptions.
+
+### Variant_info
+```javascript
+{
+   '_id': 'ObjectID',
+   'info': 'String'
+}
+```
 
 ### FusionX Product Category and Filter system
-SKU is a 15 character code. Lets take the example from the above `product_variants` collection. 
-
-The SKU field reads `EFACFRMIUY8E001`
+SKU is a 15 character code for example `EFACFRMIUY8E001`
 
 It can be broken down as below:
 
@@ -109,7 +102,7 @@ CATEGORY CODE can be further broken down as below:
 
 This can be mapped as Exercise and Fitness > Accessories > Foam Roller
 
-Below is how the child variants of `EFACFRMIUY8E001` would look like
+Below is how the child variants of `EFACFRMIUY8E` would look like
 
 - **EFACFR MIUY8E 001**
 - **EFACFR MIUY8E 002**
