@@ -2,6 +2,8 @@
 
 ### [Usage](Usage)
 
+### [Technical Documentation](technical-documentation)
+
 ### [Project Structure](Project-Structure)
 
 ### [Product Database Design: Part 1](Product-Database-Design)
