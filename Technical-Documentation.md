@@ -584,8 +584,6 @@ The payment button is presented to the user.
 
 On clicking the payment button:
 
-![Fakepay](https://res.cloudinary.com/doyu4uovr/image/upload/s--tWwz6CpD--/c_scale,f_auto,w_500/v1701949962/fusionx-doc/fakepay_mxmwgn.png)
-
 1. A GET request is sent to `/checkout/order`
 2. The `checkoutController.js:guestOrder` receives the request and calls `model.js:createGuestOrder`
    1. `createGuestOrder` starts a MongoDb transaction.
@@ -611,15 +609,46 @@ On clicking the payment button:
    - On the client-side, i created `public/js/fakepay-client.js` which mocks the client side. Razorpay provides an option of a callback url or callback function which it will call on successfull payment. I opted for the callback url method. [Click here to see frontend implementation](https://github.com/BennyThadikaran/FusionX/blob/main/src/public/js/app.js#L803)
 4. A JSON response is returned with the paymentId, orderId and other details required by `public/js/fakepay-client.js`.
 5. The Fakepay payment modal window is triggered and user can execute the payment.
+
+![Fakepay](https://res.cloudinary.com/doyu4uovr/image/upload/s--tWwz6CpD--/c_scale,f_auto,w_500/v1701949962/fusionx-doc/fakepay_mxmwgn.png)
+
 6. Once the payment is completed, the handler function is called. It makes a POST request to `/checkout/<orderId>` with the payment details. This request is routed to the `checkoutController.js:finaliseOrder`.
    1. The verification of payment signatue is not implemented.
-   2. If successfull, the function `model.js:processSuccessfulOrder`. It starts a MongoDb transaction.
+   2. If successfull, `model.js:processSuccessfulOrder` function is called which starts a MongoDb transaction.
    3. Reserved items in `product_variants` are removed by filtering by sessionId and sku.
+```javascript
+db.collection("product_variants").updateMany(
+  { sku: { $in: skus }, "reserved.sessionId": sessionId },
+  { $pull: { reserved: { sessionId } } },
+);
+```
+
    4. Order document in `orders` collection is updated with payment status and shipment status and payment id.
    5. Once done, transaction is closed and result returned.
-   6. Check if any items in the purchase are out of stock and update their `z_index` field to 0. (This removed product visibility from listing pages)
-   7. If any items are out of stock, set the `z_index` of the next item to 1.
+   6. Check if any items in the purchase are out of stock and update their `z_index` field to 0. (This removes product visibility from listing pages)
+```javascript
+const result = await db
+  .collection("product_variants")
+  .updateMany({ sku: { $in: skus }, qty: 0 }, { $set: { z_index: 0 } });
+```
+   7. If any items are out of stock, set the `z_index` of the next available variant to 1. In the below query, the first 12 chars of the SKU identifies the parent item. The last 3 chars are zero padded digits incrementing from 1. So we filter all variants by their parent SKU and qty greater than 0 and set the z_index of the first item to 1. 
+```javascript
+await db
+  .collection("product_variants")
+  .updateOne(
+    { sku: { $regex: sku.substring(0, 12) }, qty: { $gt: 0 } },
+    { $set: { z_index: 1 } }
+  );
+```
    8. Return a success response and redirect the client to success order page.
+
+## Conclusion
+If you read this far, I truly thank you for taking the time and interest in my project.
+
+Thank you,
+Benny Thadikaran, Project Author,
+
+PS: Below are some collection schemas for reference.
 
 ## Users collection schema
 ```javascript
