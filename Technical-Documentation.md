@@ -10,6 +10,29 @@ This document provides a technical overview and my thought process in designing 
 
 I focus my discussion on the product, offer system and checkout flow.
 
+**Live Deployment**: https://worrisome-scrubs-toad.cyclic.app/
+
+**User Interface**: [Video Walkthrough - YouTube Playlist](https://www.youtube.com/playlist?list=PLP8TCmaYTZwQaz7cn4pHVSeE8JTsPGNF2)
+
+## Contents
+- [Project Structure](#project-structure)
+- [Middleware](#middleware)
+- [Product Structure](#product-structure)
+- [Product Identification](#product-identification)
+- [Product page requests](#product-page-requests)
+- [Product listing page requests](#product-listing-page-requests)
+- [PRODUCT schema](#product-schema)
+- [PRODUCT_VARIANTS schema](#product_variants-schema)
+- [VARIANT_INFO schema](#VARIANT_INFO-schema)
+- [Shopping Cart Operations](#shopping-cart-operations)
+- [Reserve Cart items on Checkout](#reserve-cart-items-on-checkout)
+- [Remove reserved items](#remove-reserved-items)
+- [Postal Code Lookups](#postal-code-lookups)
+- [Discount and offers system](#discount-and-offers-system)
+- [Checkout Flow](#checkout-flow)
+- [Conclusion](#conclusion)
+- [Schemas](#users-collection-schema)
+
 ## Project Structure
 
 FusionX uses:
@@ -83,9 +106,9 @@ public/js/
 
 `Dompurify (purify)`, `swipe` and `zxcvbn` are third party libraries.
 
-- `Dompurify` sanitizes HTML and prevents XSS attacks.
-- `swipe` is an image touch slider with mouse and touch gestures.
-- `zxcvbn` helps estimating password strength and used on signup and change password pages.
+- [Dompurify](https://www.npmjs.com/package/dompurify) sanitizes HTML and prevents XSS attacks.
+- [swipe](https://github.com/lyfeyaj/swipe) is an image touch slider with mouse and touch gestures.
+- [zxcvbn](https://github.com/dropbox/zxcvbn) helps estimating password strength and used on signup and change password pages.
 
 ![Password strength zxcvbn](https://res.cloudinary.com/doyu4uovr/image/upload/s--zLHYsVtn--/f_auto/v1701949964/fusionx-doc/pwd-strength_uhiarl.png)
 
@@ -121,7 +144,7 @@ src/middleware//
   - Updates cartCount which is used on the frontend to display count of cart items in main navigation.
   - Updates login status of user and user role for admin users.
   - When a user, enters checkout, items are reserved from stock. If user exits checkout, the items are removed from reserve and added back to stock. This middleware checks and removes items from reserve.
-- `securityHeaders.js` adds security related HTTP headers.
+- `securityHeaders.js` adds security related HTTP headers. [See Security Features](https://github.com/BennyThadikaran/FusionX/wiki/Security-Features)
 
 ## Product Structure
 
@@ -202,7 +225,7 @@ When a request is received,
 7. If results are sorted by price, skip and limit method is used.
 8. The product lists are passed to the VIEW engine (EJS) which renders the page and product filters as per template.
 
-## MongoDb PRODUCT schema
+## PRODUCT schema
 
 ```javascript
 {
@@ -219,7 +242,7 @@ The `product_code` is unique for each document in the collection and provides an
 
 This collection is currently not directly utilized within the app.
 
-## MongoDb PRODUCT_VARIANTS
+## PRODUCT_VARIANTS schema
 
 ```javascript
 {
