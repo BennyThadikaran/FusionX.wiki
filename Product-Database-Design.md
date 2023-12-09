@@ -160,3 +160,5 @@ Finally below is all the product categories on FusionX
 | Foam Rollers | EFACFR |
 | Resistance Bands | EFACRB |
 | Resistence Tubes | EFACRT |
+
+In the next part, we discuss the [listing and filtering of products](Product-Database-Design-‐-Part-2)
