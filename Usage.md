@@ -32,7 +32,11 @@ require("crypto").randomBytes(64).toString("hex");
 
 ## Seed the database
 
-At this point, you can start the server, but there is no data to display. Follow the [initial setup](Using-Python-scripts#initial-setup) and run the `py addPincode.py` to add postal data.
+At this point, you can start the server, but there is no data to display.
+
+Open a terminal and navigate to the project root and follow the [initial setup](Using-Python-scripts#initial-setup).
+
+Once done, run `py addPincode.py` to add postal data.
 
 To add products as available on the live deployment, run the below scripts.
 
