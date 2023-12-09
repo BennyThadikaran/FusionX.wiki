@@ -1,8 +1,8 @@
 The folder `py_scripts` contain scripts for seeding the Mongodb database.
 
-You must have atleast `python3` (preferably latest) installed to run these scripts.
+**Runs on Python version >= 3.8**
 
-Make sure to update your `src/.env` file with the MONGO_CONN_STRING.
+Make sure to update your `src/.env` file with the `MONGO_CONN_STRING`.
 
 Run the below code in your project folder. It creates a [python virtual environment](https://docs.python.org/3/tutorial/venv.html) and installs [pymongo](https://pypi.org/project/pymongo/)
 
@@ -12,17 +12,26 @@ cd py_scripts
 source bin/activate
 pip3 install -r requirements.txt 
 ```
+Make to always activate the virtual environment before running the scripts with `source bin/activate`
 
-Once installed, you can run the scripts `python3 addPincode.py`.
+Once installed, you can run the scripts `py addPincode.py`.
 
-Make sure you always activate the virtual environment before running the scripts with `source bin/activate`
+## Contents
+- [Available Python scripts](#available-python-scripts)
+- [The Template Classes](#the-template-classes)
+- [Generating a template file](#generating-a-template-file)
+- [The Template file](#the-template-file)
+- [Images in Template file](#images-in-template-file)
 
-### Available scripts in `py_scripts/src`
+### Available Python scripts
 
-
+The `addPincode.py` and `addProducts.py` can be directly executed.
+ 
 **`addPincode.py`** - Adds ~19100 pincodes to the `pincodes` collection of your database.
 
 **`addProducts.py`** - Adds product listings to the database using the tsv (Tab Separated Values) template files in `tsv` folder.
+
+In addition, there are helper/utility scripts:
 
 **`Model.py`** - It defines a helper class for connecting to the MongoDb database. It also parses the `src/.env` file for `MONGO_CONN_STRING`
 
@@ -109,7 +118,7 @@ I have defined 3 child classes in templates.py: `FoamRoller`, `Clothes`, and `Ex
 class FoamRoller(BaseTemplate):
     type_columns = ('density',)
 ```
-Child class must define the mandatory `type_columns` attribute set to a `tuple`. Whatever columns you define here must be added to the template file.
+Child class must define the mandatory `type_columns` attribute set to a `tuple`. Whatever columns you define here must be added to the template file (which we discuss next).
 
 ### Generating a template file
 Lets add a new category of `Mobiles` and add some mobile listings. We need to first define a template class in `Templates.py`
@@ -163,7 +172,7 @@ Electronics (EL) > Mobile & Accessories (MA) > Mobiles (MO) and our result code 
 
 GST can be filled on the parent row (applies to all child listings) or on the child listings individually.
 
-### Template images
+### Images in Template file
 
 For the image columns, lets assume your images are hosted on [Cloudinary](https://cloudinary.com), you have a image url like
 
