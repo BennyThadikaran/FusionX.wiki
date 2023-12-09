@@ -30,6 +30,20 @@ require("crypto").randomBytes(64).toString("hex");
 
 `DOMAIN_NAME` is used to set CORS headers and can be left as above.
 
+## Seed the database
+
+At this point, you can start the server, but there is no data to display. Follow the [initial setup](Using-Python-scripts#initial-setup) and run the `py addPincode.py` to add postal data.
+
+To add products as available on the live deployment, run the below scripts.
+
+```bash
+py addCategory.py categories.csv # add product categories
+
+py addProducts.py # add products
+```
+
+To create your own products, see [Generating a template file](Using-Python-scripts#generating-a-template-file).
+
 ## Run Dev server
 
 To start a development server with nodemon
