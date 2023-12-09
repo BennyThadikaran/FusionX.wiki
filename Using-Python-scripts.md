@@ -5,6 +5,8 @@
 - [Generating a template file](#generating-a-template-file)
 - [The Template file](#the-template-file)
 - [Images in Template file](#images-in-template-file)
+- [Create Product Category in Database](#create-product-category-in-database)
+- [Add Products to Database](#add-products-to-database)
 
 ### Initial Setup
 
@@ -33,7 +35,11 @@ The `addPincode.py` and `addProducts.py` can be directly executed.
  
 **`addPincode.py`** - Adds ~19100 pincodes to the `pincodes` collection of your database.
 
+**`addCategory.py`** - Add product category to the `product_categories` collection. These are used to generate breadcrumbs and shop navigation.
+
 **`addProducts.py`** - Adds product listings to the database using the tsv (Tab Separated Values) template files in `tsv` folder.
+
+**`addAdmin.py`** - Assigns `admin` role to an existing user in the `users` collection.
 
 In addition, there are helper/utility scripts:
 
@@ -194,7 +200,25 @@ The first image is the main image and will be displayed in product listing and p
 >
 > This is defined in `src/public/js/app.js` in the `loadShopItems` function and `src/public/js/itemPage.js` in `updateImages` function
 
-Once your `mobiles.tsv` file is updated with products we need to add this to the database.
+### Create product category in Database
+
+We need to add product category to be displayed in shop navigation and breadcrumbs. We can use the `categories.csv` file in the `py_script/src` folder.
+
+- Create a file called `mobile_category.csv` with the following fields: `category`, `code`, `desc`, `subcategory`
+- We add the first row for our mobile categories with the following values: `Electronics`, `elmamo`, `Mobiles`, `Mobile & Accessories`
+
+Below is the final `mobile_category.csv` file.
+```
+category,code,desc,subcategory
+Electronics, elmamo, Mobiles, Mobile & Accessories
+```
+We pass the file as an argument to `addCategories.py`
+
+`py addCategories.py mobile_category.csv`
+
+### Add Products to Database
+
+Once your `mobiles.tsv` file is updated with products and categories added, we need to add this to the database.
 
 Edit the `addProducts.py` or write your own script as below:
 
