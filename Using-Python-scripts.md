@@ -1,6 +1,16 @@
+## Contents
+- [Initial setup](#initial-setup)
+- [Available Python scripts](#available-python-scripts)
+- [The Template Classes](#the-template-classes)
+- [Generating a template file](#generating-a-template-file)
+- [The Template file](#the-template-file)
+- [Images in Template file](#images-in-template-file)
+
+### Initial Setup
+
 The folder `py_scripts` contain scripts for seeding the Mongodb database.
 
-**Runs on Python version >= 3.8**
+**Requires Python version >= 3.8**
 
 Make sure to update your `src/.env` file with the `MONGO_CONN_STRING`.
 
@@ -12,16 +22,10 @@ cd py_scripts
 source bin/activate
 pip3 install -r requirements.txt 
 ```
+
 Make to always activate the virtual environment before running the scripts with `source bin/activate`
 
 Once installed, you can run the scripts `py addPincode.py`.
-
-## Contents
-- [Available Python scripts](#available-python-scripts)
-- [The Template Classes](#the-template-classes)
-- [Generating a template file](#generating-a-template-file)
-- [The Template file](#the-template-file)
-- [Images in Template file](#images-in-template-file)
 
 ### Available Python scripts
 
