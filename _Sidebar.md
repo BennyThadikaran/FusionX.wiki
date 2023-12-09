@@ -6,7 +6,7 @@
 
 ### [Product Database Design: Part 1](Product-Database-Design)
 
-### [Product Database Design Part 2: Listing and Filtering](wiki/Product-Database-Design-‐-Part-2)
+### [Product Database Design Part 2: Listing and Filtering](Product-Database-Design-‐-Part-2)
 
 ### [Security Features](Security-Features)
 
