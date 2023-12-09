@@ -174,6 +174,8 @@ The CATEGORY code is further subdivided into MAIN, SUB and PRODUCT category.
 
 This allows efficient product listing and mapping url to product pages.
 
+I have written in more detail about the database design in [Product Database Design Part 1](Product-Database-Design) and [Product Database Design Part 2](Product-Database-Design-‐-Part-2)
+
 FusionX is structured to handle various product categories like Electronics, Clothing, Fitness, etc. with little to no changes in code.
 
 ## Product page requests
