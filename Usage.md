@@ -52,6 +52,20 @@ To start a development server with nodemon
 npm run dev
 ```
 
+Once the server is running, open your browser and visit `http://localhost:3000` to view the website.
+
+## Create Admin user
+
+Use the signup option on the website to create an account. Try loging in to make sure your account was created.
+
+Once the account is created, open your terminal and navigate to `src/py_scripts` folder and run `addAdmin.py` passing the emailID used to create the account. This will assign the user with emailID a `role` of `admin`
+
+```bash
+# emailID must be quoted
+py addAdmin.py 'admin@example.com
+```
+Re-login with the same emailID and hover the mouse over the user :bust_in_silhouette: icon. You should now see additional options to `create user` and `create blog post`.
+
 ## Run production server
 To start a production server with bundled and minified javascript and css
 
