@@ -27,9 +27,7 @@ pip install -r requirements.txt
 
 Make sure virtual environment is activated, before executing the scripts. Run `source bin/activate`
 
-Once installed, you can run the scripts `py <scriptName>.py`.
-
-`cd` into the `py_scripts/src`
+Once installed, you can `cd` into the `src` folder and run the scripts `py <scriptName>.py`.
 
 ### Available Python scripts
 
