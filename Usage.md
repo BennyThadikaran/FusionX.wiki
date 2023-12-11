@@ -6,6 +6,8 @@ Clone the repo along with its submodules
 git clone --recurse-submodules https://github.com/BennyThadikaran/FusionX.git
 ```
 
+> If you cloned the repo without `--recurse-submodules`, run `git submodule update --init` to resolve.
+
 Install the dependencies
 
 ```bash
