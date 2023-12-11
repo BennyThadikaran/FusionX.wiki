@@ -1,3 +1,7 @@
+To get started,you will need:
+- `MongoDB Atlas` (Online cloud instance) or `MongoDB Community` (local instance)
+- Python >= 3.8 and pip (package manager) for running scripts to seed the database
+
 ## Clone repo and install dependencies
 
 Clone the repo along with its submodules
@@ -24,11 +28,15 @@ STORE_SECRET=<YOUR STORE SECRET>
 MONGO_CONN_STRING=<YOUR MONGO CONNECTION STRING>
 DOMAIN_NAME=http://localhost:3000
 ```
+For local MongoDB instance, set `MONGO_CONN_STRING` to `mongodb://127.0.0.1:27017` (default port)
+
 **To generate the secret**, start a repl session in node and run:
 
 ```javascript
 require("crypto").randomBytes(64).toString("hex");
 ```
+
+Execute above code twice for `SESSION_SECRET` and `STORE_SECRET`
 
 `DOMAIN_NAME` is used to set CORS headers and can be left as above.
 
@@ -36,9 +44,9 @@ require("crypto").randomBytes(64).toString("hex");
 
 At this point, you can start the server, but there is no data to display.
 
-Open a terminal and navigate to the project root and follow the [initial setup](Using-Python-scripts#initial-setup).
+Follow the [initial setup](Using-Python-scripts#initial-setup) for `py_scripts`.
 
-Once done, run `py addPincode.py` to add postal data.
+Once done, open a terminal and `cd` into `src/py_scripts/src` folder and run `py addPincode.py` to add postal data.
 
 To add products as available on the live deployment, run the below scripts.
 
@@ -47,6 +55,8 @@ py addCategory.py categories.csv # add product categories
 
 py addProducts.py # add products
 ```
+
+Go ahead and run the server. You should now see the shop section all setup.
 
 To create your own products, see [Generating a template file](Using-Python-scripts#generating-a-template-file).
 
