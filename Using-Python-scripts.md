@@ -19,19 +19,21 @@ Make sure to update your `src/.env` file with the `MONGO_CONN_STRING`.
 Run the below code in your project folder. It creates a [python virtual environment](https://docs.python.org/3/tutorial/venv.html) and installs [pymongo](https://pypi.org/project/pymongo/)
 
 ```bash
-python3 -m venv py_scripts
+py -m venv py_scripts
 cd py_scripts
 source bin/activate
-pip3 install -r requirements.txt 
+pip install -r requirements.txt 
 ```
 
-Make to always activate the virtual environment before running the scripts with `source bin/activate`
+Make sure virtual environment is activated, before executing the scripts. Run `source bin/activate`
 
-Once installed, you can run the scripts `py addPincode.py`.
+Once installed, you can run the scripts `py <scriptName>.py`.
+
+`cd` into the `py_scripts/src`
 
 ### Available Python scripts
 
-The `addPincode.py` and `addProducts.py` can be directly executed.
+The below scripts are the main Python scripts.
  
 **`addPincode.py`** - Adds ~19100 pincodes to the `pincodes` collection of your database.
 
